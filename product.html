@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Gentle Nutrition: practical nutrition guidance and digital resources" name="description"/><title>Product details | Gentle Nutrition</title><link href="style.css" rel="stylesheet"/><script defer="" src="script.js"></script></head><body class="product-page"><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img alt="Gentle Nutrition" class="official-logo" src="assets/gentle-nutrition-official-dark-logo.png"/></a><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">☰ Menu</button><nav aria-label="Main navigation" id="main-nav"><a href="index.html">Home</a><a href="products.html" aria-current="page">Products</a><a href="about.html">About</a><a href="reviews.html">Reviews</a><a href="faq.html">Help</a></nav></div></header><main id="main">
+<div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="products.html">Products</a></li><li id="crumb-name" aria-current="page">Product</li></ol></nav></div>
+<section class="pdp-hero"><div class="container product-detail">
+<div id="detail-cover"></div>
+<div class="detail-content">
+<h1 id="detail-name">Product</h1>
+<p class="hero-headline" id="detail-headline"></p>
+<p class="detail-price" id="detail-price"></p>
+<p class="rating-row"><span class="muted" id="review-count"></span> <a id="view-reviews" href="#reviews">(read reviews)</a></p>
+<p id="detail-description"></p>
+<div class="pdp-rest">
+<p><strong>Contents:</strong> <span id="detail-contents"></span></p>
+<button class="btn btn-primary wide-btn" disabled="" type="button">Buy now</button>
+<p class="muted center-text">Secure payment by Stripe. No account needed.</p>
+</div>
+</div>
+</div></section>
+<div class="container pdp-extra">
+<details class="acc acc-usage" open=""><summary>Usage and specifications<span class="acc-chevron" aria-hidden="true">▾</span></summary><div class="acc-body"><p id="detail-format"></p><p>Personal use only — not for resale or redistribution.</p></div></details>
+<details class="acc acc-delivery" open=""><summary>Delivery method<span class="acc-chevron" aria-hidden="true">▾</span></summary><div class="acc-body"><p id="detail-delivery"></p></div></details>
+<section class="carousel" aria-roledescription="carousel" aria-label="Product preview"><div class="carousel-stage"><div class="slide side" id="slide-prev" aria-hidden="true"></div><button class="carousel-btn" id="car-prev" aria-label="Previous preview" type="button">‹</button><div class="slide current" id="slide-cur"></div><button class="carousel-btn" id="car-next" aria-label="Next preview" type="button">›</button><div class="slide side" id="slide-next" aria-hidden="true"></div></div><p class="muted center-text" id="car-status" role="status"></p></section>
+<details class="acc acc-reviews" id="reviews" open=""><summary>User Reviews<span class="acc-chevron" aria-hidden="true">▾</span></summary><div class="acc-body"><h2 class="sr-only">User reviews</h2><div class="reviews-grid" id="reviews-grid"></div></div></details>
+<details class="acc acc-faq" id="product-faq" open=""><summary>Questions about this product<span class="acc-chevron" aria-hidden="true">▾</span></summary><div class="acc-body" id="product-faq-body"></div></details>
+<section class="recs" aria-labelledby="recs-heading"><h2 id="recs-heading">You may also like…</h2><p class="recs-reason" id="recs-reason"></p><div class="recs-grid" id="recs-grid"></div></section>
+</div>
+</main><div class="buy-bar" id="buy-bar"><div class="container"><div class="buy-bar-info"><span class="buy-bar-name" id="buy-bar-name"></span><span class="buy-bar-price" id="buy-bar-price"></span></div><button class="btn btn-primary" id="buy-bar-btn" disabled="" type="button">Buy now</button></div></div><footer class="site-footer"><div class="container footer-grid"><div><a class="footer-brand" href="index.html">Gentle Nutrition</a><p>Good food brighter days</p></div><div><h3>EXPLORE</h3><a href="products.html">Products</a><a href="about.html">About</a><a href="reviews.html">Reviews</a><a href="faq.html">Help</a></div><div><h3>LEGAL</h3><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a></div></div><div class="container footer-bottom">© <span data-year=""></span> PixiWorks Limited</div></footer><script>
+/* Stripe Payment Links, one per product (matches ?id= in the URL) */
+document.addEventListener('DOMContentLoaded', function () {
+  var links = {
+    guide: 'https://buy.stripe.com/5kQcN77Zf30DeKya2kgMw00',
+    challenge: 'https://buy.stripe.com/7sYaEZa7ngRtgSGgqIgMw01',
+    lunchboxes: 'https://buy.stripe.com/4gM9AV0wN9p17i60rKgMw02'
+  };
+  var id = new URLSearchParams(window.location.search).get('id');
+  var url = links[id];
+  if (!url) return;
+  var buttons = [document.querySelector('.pdp-rest .btn-primary'), document.getElementById('buy-bar-btn')];
+  buttons.forEach(function (btn) {
+    if (!btn) return;
+    btn.disabled = false;
+    btn.removeAttribute('disabled');
+    btn.textContent = 'Buy now';
+    btn.addEventListener('click', function () { window.location.href = url; });
+  });
+});
+</script>
+</body></html>
